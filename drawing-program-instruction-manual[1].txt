@@ -1,0 +1,571 @@
+DRAWING PROGRAM
+================
+
+A simple command-line drawing application implemented in Java.
+
+The application supports:
+- Creating a canvas
+- Drawing horizontal and vertical lines
+- Drawing rectangles
+- Bucket filling an area
+- Quitting the application
+
+
+1. SOFTWARE REQUIRED
+====================
+
+Java JDK 17 or later
+
+Java is required to compile and run the application.
+
+Download Java from:
+
+Oracle Java Downloads:
+https://www.oracle.com/java/technologies/downloads/
+
+or:
+
+Eclipse Temurin JDK:
+https://adoptium.net/
+
+After installation, verify Java:
+
+java -version
+
+Then verify the Java compiler:
+
+javac -version
+
+You should see something similar to:
+
+java version "17..."
+javac 17...
+
+Java 17 or later is sufficient.
+
+No additional Java libraries are required.
+
+
+2. SHELL REQUIRED
+=================
+
+The application contains:
+
+start.sh
+
+This is a Unix/Linux shell script.
+
+Linux / macOS:
+A shell is normally already available.
+
+Windows:
+Use Git Bash.
+
+Download Git for Windows from:
+
+https://git-scm.com/downloads/win
+
+After installing Git, open Git Bash.
+
+IMPORTANT:
+Do not double-click start.sh in Windows.
+Windows may ask which application should open the .sh file.
+Instead, execute it from Git Bash.
+
+
+3. DOWNLOAD THE PROJECT
+=======================
+
+Download:
+
+drawing-program-git.tar
+
+Extract the archive.
+
+After extraction, the project should look like:
+
+drawing-program/
+|
+|-- start.sh
+|-- README.md
+|-- .gitignore
+|
+|-- src/
+    |
+    |-- main/
+    |   |
+    |   |-- java/
+    |       |
+    |       |-- com/
+    |           |
+    |           |-- example/
+    |               |
+    |               |-- drawing/
+    |                   |-- Main.java
+    |                   |-- Canvas.java
+    |                   |-- CommandParser.java
+    |                   |-- Point.java
+    |
+    |-- test/
+        |
+        |-- java/
+            |
+            |-- com/
+                |
+                |-- example/
+                    |
+                    |-- drawing/
+                        |-- CanvasTest.java
+
+IMPORTANT:
+start.sh must be at the root of the project.
+
+
+4. WINDOWS SETUP
+================
+
+Step 1:
+Open the project folder.
+
+For example:
+
+C:\Users\YourName\Documents\drawing-program
+
+Step 2:
+Open Git Bash.
+
+Right-click inside the project folder and select:
+
+Open Git Bash here
+
+You should see something similar to:
+
+MINGW64 ~/Documents/drawing-program
+$
+
+Step 3:
+Verify Java.
+
+Run:
+
+java -version
+
+Then:
+
+javac -version
+
+Both commands must work.
+
+
+5. RUN THE APPLICATION
+======================
+
+From the ROOT of the project, run:
+
+./start.sh
+
+The application will start and display:
+
+enter command:
+
+The application is now ready to accept commands.
+
+
+6. BASIC EXAMPLE
+================
+
+Enter:
+
+C 20 4
+
+The application creates a canvas with width 20 and height 4.
+
+Output:
+
+----------------------
+|                    |
+|                    |
+|                    |
+|                    |
+----------------------
+
+
+7. DRAW A HORIZONTAL LINE
+=========================
+
+Enter:
+
+L 1 2 6 2
+
+Output:
+
+----------------------
+|                    |
+|xxxxxx              |
+|                    |
+|                    |
+----------------------
+
+
+8. DRAW A VERTICAL LINE
+=======================
+
+Enter:
+
+L 6 3 6 4
+
+Output:
+
+----------------------
+|                    |
+|xxxxxx              |
+|     x              |
+|     x              |
+----------------------
+
+
+9. DRAW A RECTANGLE
+===================
+
+Enter:
+
+R 14 1 18 3
+
+Output:
+
+----------------------
+|             xxxxx  |
+|xxxxxx       x   x  |
+|     x       xxxxx  |
+|     x              |
+----------------------
+
+
+10. BUCKET FILL
+===============
+
+Enter:
+
+B 10 3 o
+
+Output:
+
+----------------------
+|oooooooooooooxxxxxoo|
+|xxxxxxooooooox   xoo|
+|     xoooooooxxxxxoo|
+|     xoooooooooooooo|
+----------------------
+
+
+11. QUIT
+========
+
+Enter:
+
+Q
+
+The application exits.
+
+
+12. COMPLETE TEST SESSION
+=========================
+
+You can enter the following commands one by one:
+
+C 20 4
+L 1 2 6 2
+L 6 3 6 4
+R 14 1 18 3
+B 10 3 o
+Q
+
+This reproduces the example scenario from the assignment.
+
+
+13. SUPPORTED COMMANDS
+======================
+
+C w h
+    Create a canvas.
+
+    Example:
+    C 20 4
+
+
+L x1 y1 x2 y2
+    Draw a horizontal or vertical line using 'x'.
+
+    Example:
+    L 1 2 6 2
+
+
+R x1 y1 x2 y2
+    Draw a rectangle using 'x'.
+
+    Example:
+    R 14 1 18 3
+
+
+B x y c
+    Bucket fill the connected area containing (x,y)
+    with character c.
+
+    Example:
+    B 10 3 o
+
+
+Q
+    Quit the application.
+
+    Example:
+    Q
+
+
+14. COORDINATE SYSTEM
+=====================
+
+Coordinates are 1-based.
+
+The top-left corner of the canvas is:
+
+(1,1)
+
+For example:
+
+C 10 5
+
+creates a 10 x 5 canvas.
+
+The coordinate system is:
+
+(1,1) -------------------- (10,1)
+  |                              |
+  |                              |
+  |                              |
+  |                              |
+  |                              |
+(1,5) -------------------- (10,5)
+
+
+15. ERROR HANDLING
+==================
+
+The application validates commands before modifying the canvas.
+
+For example, this is invalid:
+
+L 1 1 5 5
+
+because diagonal lines are not supported.
+
+The application reports:
+
+Error: Only horizontal or vertical lines are supported
+
+The application continues running and accepts the next command.
+
+
+16. SPECIAL CASES / DESIGN DECISIONS
+====================================
+
+No canvas created:
+
+If the user enters:
+
+L 1 1 5 1
+
+before creating a canvas, the application reports an error.
+
+Create a canvas first:
+
+C 20 4
+
+
+Invalid coordinates:
+
+Coordinates outside the canvas are rejected.
+
+For example:
+
+C 10 5
+L 1 1 20 1
+
+is rejected because 20 is outside the canvas.
+
+
+Diagonal lines:
+
+Only horizontal and vertical lines are supported.
+
+Valid:
+
+L 1 2 6 2
+
+Valid:
+
+L 6 1 6 4
+
+Invalid:
+
+L 1 1 6 4
+
+
+Bucket Fill:
+
+Bucket fill uses 4-directional connectivity:
+
+       UP
+        |
+LEFT -- X -- RIGHT
+        |
+      DOWN
+
+Diagonal cells are not considered connected.
+
+
+17. RUNNING TESTS
+=================
+
+The project contains tests under:
+
+src/test/java/com/example/drawing/CanvasTest.java
+
+The tests do not require JUnit or any external dependency.
+
+From the project root, run:
+
+rm -rf .test-build
+mkdir .test-build
+find src/main/java src/test/java -name '*.java' -print0 | xargs -0 javac -d .test-build
+java -cp .test-build com.example.drawing.CanvasTest
+
+Expected output:
+
+All tests passed.
+
+
+18. RUNNING TESTS ON WINDOWS POWERSHELL
+=======================================
+
+If someone is using PowerShell instead of Git Bash, they can run:
+
+Remove-Item .test-build -Recurse -Force -ErrorAction SilentlyContinue
+
+New-Item -ItemType Directory .test-build
+
+javac -d .test-build src\main\java\com\example\drawing\*.java src\test\java\com\example\drawing\*.java
+
+java -cp .test-build com.example.drawing.CanvasTest
+
+Expected:
+
+All tests passed.
+
+
+19. CLEAN START
+===============
+
+Every time:
+
+./start.sh
+
+is executed, the application starts with a new empty state.
+
+The application does NOT save canvas data to a database, file,
+or other persistent storage.
+
+Therefore:
+
+Run 1:
+create canvas -> draw -> quit
+
+Run 2:
+empty application
+
+No state from Run 1 is carried into Run 2.
+
+
+20. HOW start.sh WORKS
+======================
+
+The supplied start.sh:
+
+1. Determines the project root.
+2. Deletes the previous build directory.
+3. Creates a fresh build directory.
+4. Compiles all Java source files.
+5. Starts the application.
+
+Therefore the evaluator only needs to execute:
+
+./start.sh
+
+No Maven, Gradle, npm, database, Docker, or external libraries
+are required.
+
+
+21. QUICK START
+===============
+
+For an experienced reviewer, the entire process is:
+
+cd drawing-program
+
+java -version
+
+javac -version
+
+./start.sh
+
+Then enter:
+
+C 20 4
+L 1 2 6 2
+L 6 3 6 4
+R 14 1 18 3
+B 10 3 o
+Q
+
+
+22. PROJECT DESIGN
+==================
+
+The implementation separates responsibilities:
+
+Main.java
+    Handles the command-line interaction and application lifecycle.
+
+Canvas.java
+    Owns the canvas grid and implements:
+    - line drawing
+    - rectangle drawing
+    - bucket filling
+    - rendering
+
+CommandParser.java
+    Parses and validates command syntax.
+
+Point.java
+    Immutable coordinate value object.
+
+CanvasTest.java
+    Dependency-free tests covering the core drawing functionality.
+
+
+23. IMPLEMENTATION NOTES
+========================
+
+The bucket fill is implemented using an iterative queue rather than
+recursive DFS.
+
+This avoids potential stack overflow problems when filling a large
+canvas.
+
+Commands are validated before mutation wherever applicable so that
+invalid commands do not leave the canvas partially modified.
+
+The application keeps all state in memory only.
+
+
+END OF INSTRUCTION MANUAL
